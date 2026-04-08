@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "uiworkspace"
+version = "0.1.0"
+description = "面向 SVN 团队的本地多工作区命令行工具"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "typer>=0.16,<1.0",
+  "PyYAML>=6.0,<7.0",
+]
+
+[project.scripts]
+uiw = "uiw.cli.app:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3,<9.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/uiw"]
